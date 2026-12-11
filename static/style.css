@@ -28,13 +28,19 @@ th {
     color: #fff;
     padding: 10px;
     text-align: center;
+    border-right: 1px solid #ffffff;
 }
+
+th:last-child { border-right: none; }
 
 td {
     padding: 10px;
+    border-right: 1px solid #e5e5e5;
     border-bottom: 1px solid #e5e5e5;
     font-size: 14px;
 }
+
+td:last-child { border-right: none; }
 
 .col_number { width: 60px; text-align: center; }
 .col_text { text-align: left; }
