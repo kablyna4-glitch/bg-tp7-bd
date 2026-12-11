@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Exercice 15 : affichage des personnes (TP7 slide 45, cours slide 103) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des personnes - Exercice 15</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Titre de la page -->
+    <h1>Result:</h1>
+
+    <!-- Tableau des personnes (Cours slide 104) -->
+    <table border="1">
+        <!-- Boucle Jinja2 sur les lignes reçues de MySQL -->
+        {% for person in data %}
+        <tr>
+            <td>{{ person[0] }}</td>
+            <td>{{ person[1] }}</td>
+            <td>{{ person[2] }}</td>
+            <td>{{ person[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p>{{ lignes }} ligne(s)</p>
+    <p>Total point(s)= {{ total }}</p>
+    <div>
+        <a href="/formAdd">Ajouter</a>
+        <a href="/formUpdate">Modifier</a>
+        <a href="/formDelete">Supprimer</a>
+        <a href="/dataJson">Console Tableau</a>
+    </div>
+</body>
+</html>

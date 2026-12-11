@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!--
+  Template dataJson.html : Affichage des données de la table au format JSON
+  Références TP : Slide 2 (livrables) & Exercice 16 (Slide 49)
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Données JSON - Console Tableau</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Console Tableau (JSON)</h2>
+        <!-- Affichage formaté du JSON généré par Flask -->
+        <pre class="json-box">{{ json_data | tojson(indent=2) }}</pre>
+        <div class="actions">
+            <a href="/" class="btn btn-cancel">Retour</a>
+        </div>
+    </div>
+</body>
+</html>

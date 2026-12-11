@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!--
+  Template formAdd.html : Formulaire d'insertion d'une personne
+  Références Cours : Slide 107 (Formulaire POST)
+  Références TP    : Exercice 12 (Slide 32) & Exercice 16 (Slide 49)
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Ajouter une personne</h2>
+        <!-- TP Slide 32 : Action="/addPerson", Method="POST" -->
+        <form action="/addPerson" method="POST" class="form-card">
+            <div class="form-group">
+                <label for="form_nom">Nom:</label>
+                <input type="text" name="valNom" id="form_nom" required>
+            </div>
+            <div class="form-group">
+                <label for="form_prenom">Prénom:</label>
+                <input type="text" name="valPrenom" id="form_prenom" required>
+            </div>
+            <div class="form-group">
+                <label for="form_points">Points:</label>
+                <input type="number" step="any" name="valPoints" id="form_points" required>
+            </div>
+            <div class="actions">
+                <a href="/" class="btn btn-cancel">Annuler</a>
+                <button type="submit" class="btn btn-add">Ajouter</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

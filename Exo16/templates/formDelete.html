@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Exercice 16 : formulaire de suppression (TP7 slide 49, cours slide 108) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h2>Supprimer une personne</h2>
+        <form action="/deletePerson" method="POST" class="form-card">
+            <p><label for="form_id">id:</label><input type="number" name="valId" id="form_id" required></p>
+            <div><button type="submit" class="btn-del">Supprimer</button><a href="/" class="btn-cancel">Annuler</a></div>
+        </form>
+    </main>
+</body>
+</html>

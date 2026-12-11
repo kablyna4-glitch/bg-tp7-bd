@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  Template formDelete.html : Formulaire de suppression d'une personne
+  Références TP : Exercice 14 (Slide 40) & Exercice 16 (Slide 49)
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Supprimer une personne</h2>
+        <!-- TP Slide 40 : Action="/deletePerson", Method="POST" -->
+        <form action="/deletePerson" method="POST" class="form-card">
+            <div class="form-group">
+                <label for="form_id">id:</label>
+                <input type="number" name="valId" id="form_id" required>
+            </div>
+            <div class="actions">
+                <a href="/" class="btn btn-cancel">Annuler</a>
+                <button type="submit" class="btn btn-delete">Supprimer</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Exercice 12-14 : formulaire d'ajout (Cours Slide 107 / TP Slide 32) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 14 - Ajouter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h2>Ajouter une personne</h2>
+        <form action="/addPerson" method="POST" class="form-card">
+            <p>
+                <label for="form_nom">Nom:</label>
+                <input type="text" name="valNom" id="form_nom" required>
+            </p>
+            <p>
+                <label for="form_prenom">Prénom:</label>
+                <input type="text" name="valPrenom" id="form_prenom" required>
+            </p>
+            <p>
+                <label for="form_points">Points:</label>
+                <input type="number" step="any" name="valPoints" id="form_points" required>
+            </p>
+            <button type="submit" class="btn-add">Ajouter</button>
+        </form>
+    </main>
+</body>
+</html>

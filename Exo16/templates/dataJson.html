@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- Exercice 16 : affichage des données JSON (TP7 slide 49) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Données JSON</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h2>Données JSON</h2>
+        <pre>{{ data | tojson(indent=2) }}</pre>
+        <a href="/" class="btn-cancel">Retour</a>
+    </main>
+</body>
+</html>

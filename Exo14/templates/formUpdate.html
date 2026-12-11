@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- Exercice 13-14 : formulaire de mise à jour (TP7 slide 36) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Formulaire envoyé à /updatePerson avec la méthode POST -->
+    <form action="/updatePerson" method="POST">
+        <p>id: <input type="number" name="valId" id="form_id" required></p>
+        <p>Nom: <input type="text" name="valNom" id="form_nom" required></p>
+        <p>Prénom: <input type="text" name="valPrenom" id="form_prenom" required></p>
+        <p>Points: <input type="number" step="any" name="valPoints" id="form_points" required></p>
+        <input type="submit" value="Modifier">
+    </form>
+</body>
+</html>

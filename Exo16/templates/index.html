@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Exercice 16 : accueil du mini-CRUD (TP7 slides 48-49, cours slides 103-104) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD-Persons - TP7</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+        <form id="form_container" action="/addPerson" method="POST">
+            <div class="form_group">
+                <label class="form_label" for="form_nom">Nom:</label>
+                <input type="text" name="valNom" id="form_nom" class="form_field" required>
+            </div>
+            <div class="form_group">
+                <label class="form_label" for="form_prenom">Prénom:</label>
+                <input type="text" name="valPrenom" id="form_prenom" class="form_field" required>
+            </div>
+            <div class="form_group">
+                <label class="form_label" for="form_points">Points:</label>
+                <input type="number" step="any" name="valPoints" id="form_points" class="form_field" required>
+            </div>
+            <button type="submit" class="btn-add">Ajouter</button>
+        </form>
+
+        <div id="search_container">
+            <label class="form_label" for="search">Recherche:</label>
+            <input type="text" id="search" class="form_field" placeholder="nom ou prénom...">
+        </div>
+
+        <form id="delete_form" action="/deletePerson" method="POST">
+            <table id="table_persons">
+                <thead>
+                    <tr>
+                        <th>N°</th><th>Nom</th><th>Prénom</th><th>Points</th><th>Select</th>
+                    </tr>
+                </thead>
+                <tbody id="table_body">
+                    {% for person in data %}
+                    <tr class="row">
+                        <td class="col_number">{{ person[0] }}</td>
+                        <td class="col_text">{{ person[1] }}</td>
+                        <td class="col_text">{{ person[2] }}</td>
+                        <td class="col_number">{{ person[3] }}</td>
+                        <td class="col_chkbox">
+                            <input type="checkbox" name="ids" value="{{ person[0] }}" onchange="highlightRow(this)">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div id="container_summary">
+                <p id="p1">{{ lignes }} ligne(s)</p>
+                <p id="p2"></p>
+                <p id="p3">Total point(s)= {{ total }}</p>
+            </div>
+
+            <div id="container_btn">
+                <button type="button" class="btn-print" onclick="window.print()">Imprimer</button>
+                <a href="/dataJson" class="btn-consol btn-link">Console Tableau</a>
+                <button type="button" class="btn-update" onclick="updateSelected()">Modifier</button>
+                <button type="submit" class="btn-del">Supprimer</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function highlightRow(checkbox) {
+            const row = checkbox.parentElement.parentElement;
+            row.className = checkbox.checked ? 'row selected' : 'row';
+        }
+
+        document.getElementById('search').addEventListener('input', function () {
+            const terme = this.value.trim().toLowerCase();
+            document.querySelectorAll('#table_body tr').forEach((row) => {
+                const nom = row.children[1].innerText.toLowerCase();
+                const prenom = row.children[2].innerText.toLowerCase();
+                row.style.display = nom.includes(terme) || prenom.includes(terme) ? '' : 'none';
+            });
+        });
+
+        function updateSelected() {
+            const checked = document.querySelectorAll('#table_body input[type="checkbox"]:checked');
+            if (checked.length !== 1) {
+                alert('Sélectionnez une seule personne à modifier !');
+                return;
+            }
+            window.location.href = '/formUpdate/' + checked[0].value;
+        }
+    </script>
+</body>
+</html>
