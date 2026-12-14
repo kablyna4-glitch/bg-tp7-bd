@@ -1,26 +1,23 @@
 <!DOCTYPE html>
-<!-- Exercice 12-15 : formulaire d'ajout (TP7 slide 32, cours slide 107) -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Ajouter une personne</title>
 </head>
 <body>
-    <h2>Ajouter</h2>
-    <!-- Formulaire envoyé à la route /addPerson avec la méthode POST -->
+    <!-- Formulaire envoyé à /addPerson avec la méthode POST -->
     <form action="/addPerson" method="POST">
         <!-- Champ du nom -->
-        <p>Nom: <input type="text" name="valNom" id="form_nom" required></p>
+        <p>Nom: <input type="text" name="valNom" id="form_nom"></p>
 
         <!-- Champ du prénom -->
-        <p>Prénom: <input type="text" name="valPrenom" id="form_prenom" required></p>
+        <p>Prénom: <input type="text" name="valPrenom" id="form_prenom"></p>
 
         <!-- Champ des points -->
-        <p>Points: <input type="number" step="any" name="valPoints" id="form_points" required></p>
+        <p>Points: <input type="text" name="valPoints" id="form_points"></p>
 
         <!-- Bouton d'envoi -->
-        <button>Ajouter</button>
+        <input type="submit" value="Insérer">
     </form>
-    <a href="/">Annuler</a>
 </body>
 </html>

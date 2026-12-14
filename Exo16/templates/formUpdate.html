@@ -1,21 +1,28 @@
 <!DOCTYPE html>
-<!-- Exercice 16 : formulaire de modification (TP7 slide 49, cours slide 108) -->
+<!-- Exercice 13 : formulaire de mise à jour (TP7 slide 36) -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Modifier une personne</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <main class="container">
-        <h2>Modifier une personne</h2>
-        <form action="/updatePerson" method="POST" class="form-card">
-            <p><label for="form_id">id:</label><input type="number" name="valId" id="form_id" value="{{ person[0] if person else '' }}" required></p>
-            <p><label for="form_nom">Nom:</label><input type="text" name="valNom" id="form_nom" value="{{ person[1] if person else '' }}" required></p>
-            <p><label for="form_prenom">Prénom:</label><input type="text" name="valPrenom" id="form_prenom" value="{{ person[2] if person else '' }}" required></p>
-            <p><label for="form_points">Points:</label><input type="number" step="any" name="valPoints" id="form_points" value="{{ person[3] if person else '' }}" required></p>
-            <div><button type="submit" class="btn-update">Modifier</button><a href="/" class="btn-cancel">Annuler</a></div>
-        </form>
-    </main>
+    <!-- Formulaire envoyé à /updatePerson avec la méthode POST -->
+    <form action="/updatePerson" method="POST">
+        <!-- Identifiant de la personne à modifier -->
+        <p>id: <input type="text" name="valId" id="form_id"></p>
+
+        <!-- Nouveau nom -->
+        <p>Nom: <input type="text" name="valNom" id="form_nom"></p>
+
+        <!-- Nouveau prénom -->
+        <p>Prénom: <input type="text" name="valPrenom" id="form_prenom"></p>
+
+        <!-- Nouveaux points -->
+        <p>Points: <input type="text" name="valPoints" id="form_points"></p>
+
+        <!-- Bouton de modification -->
+        <input type="submit" value="Edit">
+    </form>
 </body>
 </html>

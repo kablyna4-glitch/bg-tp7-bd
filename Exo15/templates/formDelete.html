@@ -1,18 +1,21 @@
 <!DOCTYPE html>
-<!-- Exercice 14-15 : formulaire de suppression (TP7 slide 40) -->
+<!-- Exercice 14 : formulaire de suppression (Cours Slide 108 / TP Slide 40) -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Supprimer une personne</title>
+    <title>Exercice 14 - Supprimer</title>
+  
 </head>
 <body>
-    <!-- Formulaire envoyé à la route /deletePerson avec la méthode POST -->
-    <form action="/deletePerson" method="POST">
-        <!-- Identifiant de la personne à supprimer -->
-        <p>id: <input type="text" name="valId" id="form_id"></p>
-
-        <!-- Bouton de suppression -->
-        <input type="submit" value="Supprimer">
-    </form>
+    <main class="container">
+        <h2>Supprimer une personne</h2>
+        <form action="/deletePerson" method="POST" class="form-card">
+            <p>
+                <label for="form_id">id:</label>
+                <input type="number" name="valId" id="form_id" required>
+            </p>
+            <button type="submit" class="btn-delete">Supprimer</button>
+        </form>
+    </main>
 </body>
 </html>

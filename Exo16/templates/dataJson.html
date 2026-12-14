@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<!-- Exercice 16 : affichage des données JSON (TP7 slide 49) -->
+<!-- Page JSON (route "/dataJson"). Fichier dans "templates" (ch.6 slide 115). -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Données JSON</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Console Tableau - JSON</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <main class="container">
-        <h2>Données JSON</h2>
-        <pre>{{ data | tojson(indent=2) }}</pre>
-        <a href="/" class="btn-cancel">Retour</a>
-    </main>
+    <div class="container formBox">
+        <!-- data_json : texte JSON fabriqué dans app.py avec json.dumps (ch.6 slide 33) ; affiché avec les doubles accolades Jinja (ch.6 slides 128 et 134) -->
+        <p id="jsonData">{{ data_json }}</p>
+        <p>
+            <!-- Bouton Retour vers l'accueil (schéma TP7 slide 49) -->
+            <a href="/" class="btn btnBleu">Retour</a>
+        </p>
+    </div>
 </body>
 </html>
